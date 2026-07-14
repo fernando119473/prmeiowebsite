@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>波蜜的網頁</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #0a0a0c;
+            color: #fff;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        body::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: linear-gradient(rgba(18, 18, 24, 0.7) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(18, 18, 24, 0.7) 1px, transparent 1px);
+            background-size: 20px 20px;
+            z-index: -1;
+        }
+        .container {
+            width: 90%;
+            max-width: 480px;
+            background: rgba(15, 15, 20, 0.9);
+            border: 1px solid #ff4655;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(255, 70, 85, 0.2);
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #ff4655, #ff8533);
+            border-radius: 12px 12px 0 0;
+        }
+        h1 {
+            font-size: 2.8rem;
+            letter-spacing: 2px;
+            background: linear-gradient(45deg, #ff4655, #ff8533);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+        .subtitle {
+            font-size: 0.85rem;
+            color: #888;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .stats-box {
+            background: rgba(255, 70, 85, 0.05);
+            border: 1px dashed rgba(255, 70, 85, 0.3);
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 25px;
+        }
+        .stats-count {
+            font-size: 1.2rem;
+            color: #ff4655;
+            font-weight: bold;
+            transition: text-shadow 0.3s;
+        }
+        .display-panel {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease forwards;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .tab-content h3 {
+            color: #ff8533;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        .tab-content p {
+            font-size: 0.95rem;
+            color: #ccc;
+            line-height: 1.5;
+        }
+        .links-flex {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px;
+            color: #fff;
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            outline: none;
+            font-size: 1rem;
+        }
+        .btn i {
+            font-size: 1.1rem;
+        }
+        .btn .fa-youtube { color: #ff0000; }
+        .btn .fa-discord { color: #5865F2; }
+        .btn .fa-roblox { color: #1458d7; }
+        .btn .fa-user { color: #ff8533; }
+        .btn:hover, .btn.active {
+            background: rgba(255, 70, 85, 0.15);
+            border-color: #ff4655;
+            box-shadow: 0 0 12px rgba(255, 70, 85, 0.3);
+            transform: translateY(-1px);
+        }
+        .btn.active {
+            background: #ff4655;
+            box-shadow: 0 0 15px rgba(255, 70, 85, 0.5);
+        }
+        .btn.active i { color: #fff !important; }
+        .footer-text {
+            margin-top: 30px;
+            font-size: 0.75rem;
+            color: #555;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>波蜜</h1>
+        <div class="subtitle">優質微電影油土伯</div>
+        <div class="stats-box">
+            訂閱數：<span id="sub-count" class="stats-count">8,050</span> SUB
+        </div>
+        <div class="display-panel">
+            <div id="about" class="tab-content active">
+                <h3>關於波蜜</h3>
+                <p>波蜜是一個優質的微電影創作者目前有一部作品:"救妹殺手"已經更新到了第二季 這季也將會是最終季😭😭<br>波蜜每天都跟他的小男友去葡萄大飯店，給他的小男友一堆金塊，因為它來自波波星球，更多資訊請至discord伺服器查看</p>
+            </div>
+            <div id="youtube" class="tab-content">
+                <h3>正在前往 YouTube...</h3>
+                <p>正在為您開啟波蜜的 YouTube 官方頻道。</p>
+            </div>
+            <div id="discord" class="tab-content">
+                <h3>正在前往 Discord...</h3>
+                <p>正在為您開啟波蜜的 Discord 伺服器。</p>
+            </div>
+            <div id="roblox" class="tab-content">
+                <h3>正在前往 Roblox...</h3>
+                <p>正在為您開啟波蜜的 Roblox 個人主頁。</p>
+            </div>
+        </div>
+        <div class="links-flex">
+            <button class="btn active" onclick="switchTab('about', this)">
+                <i class="fa-solid fa-user"></i> 關於波蜜
+            </button>
+            <button class="btn" onclick="switchTab('youtube', this, 'yt_link')">
+                <i class="fa-brands fa-youtube"></i> YouTube 頻道
+            </button>
+            <button class="btn" onclick="switchTab('discord', this, 'dc_link')">
+                <i class="fa-brands fa-discord"></i> Discord 伺服器
+            </button>
+            <button class="btn" onclick="switchTab('roblox', this, 'roblox_link')">
+                <i class="fa-brands fa-roblox-creator-studio"></i> Roblox 個人主頁
+            </button>
+        </div>
+        <div class="footer-text">
+            © 2026 this website was made by FD。
+        </div>
+    </div>
+
+    <script>
+        const LINKS = {
+            yt_link: 'https://www.youtube.com/@PRMEIO波蜜',
+            dc_link: 'https://discord.gg/J8rHgZyure',
+            roblox_link: 'https://www.roblox.com/users/3169859577/profile'
+        };
+
+        function switchTab(tabId, buttonElement, linkKey = null) {
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById(tabId).classList.add('active');
+            buttonElement.classList.add('active');
+
+            if (linkKey && LINKS[linkKey]) {
+                setTimeout(() => {
+                    window.open(LINKS[linkKey], '_blank');
+                }, 300);
+            }
+        }
+    </script>
+</body>
+</html>
